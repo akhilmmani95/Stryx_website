@@ -35,3 +35,7 @@ Update `PUBLIC_SITE_URL` and the canonical domain in `public/robots.txt` and `pu
 ## Deployment
 
 Build the frontend with `npm run build`, then run `npm start` with production environment variables. The Express server serves `dist/` and the API from the same origin. Configure your hosting provider to preserve `data/` across restarts and set `NODE_ENV=production`, `PORT`, `SESSION_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+
+### Vercel
+
+Vercel uses Node.js 22 for this project (`engines.node`), which avoids the native SQLite compile failure seen on Node.js 26. Redeploy after pushing this setting. The Vite frontend can build on Vercel, but this project's Express API and local SQLite database are designed for a persistent Node server; Vercel's static Vite deployment does not automatically run `server/index.js` or provide durable local database storage. To use Vercel for the complete site, move the API and registrations to Vercel Functions with a hosted database such as Supabase/Postgres, or host the existing Express app and persistent SQLite database on a persistent Node host.
